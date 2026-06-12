@@ -1,0 +1,10 @@
+# This project is a proper package — prefer installing via pyproject.toml:
+#
+#   pip install -e .            # core (lightweight, container-friendly)
+#   pip install -e ".[browser]" # + local Cloudflare cookie capture
+#   pip install -e ".[dev]"     # + test tooling
+#
+# These pins are kept only for legacy `pip install -r requirements.txt` flows.
+curl_cffi>=0.7,<1.0
+wasmtime>=20.0
+numpy>=1.21

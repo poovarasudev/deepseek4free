@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepseek4free"
+version = "0.2.0"
+description = "OpenAI-compatible Python client for the DeepSeek web chat (reverse-engineered, unofficial)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Poovarasu" }]
+keywords = ["deepseek", "llm", "openai-compatible", "chat", "ai"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+# Lightweight core: works in any container, no browser required.
+dependencies = [
+    "curl_cffi>=0.7,<1.0",
+    "wasmtime>=20.0",
+    "numpy>=1.21",
+]
+
+[project.optional-dependencies]
+# Local Cloudflare-cookie capture. Needs a real browser on the host.
+browser = [
+    "DrissionPage>=4.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.0",
+    "requests>=2.28",
+    "pyvirtualdisplay>=3.0; sys_platform == 'linux'",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/deepseek4free"
+Repository = "https://github.com/yourusername/deepseek4free"
+
+[project.scripts]
+# Only useful when installed with the [browser] extra.
+deepseek4free-cookies = "deepseek4free.browser.refresh:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+deepseek4free = ["wasm/*.wasm"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
