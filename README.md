@@ -31,10 +31,10 @@ It is **not published to PyPI** — install straight from the public repo:
 
 ```bash
 # Core (lightweight, works in any container)
-pip install "git+https://github.com/yourusername/deepseek4free.git"
+pip install "git+https://github.com/poovarasudev/deepseek4free.git"
 
 # + local Cloudflare cookie capture (needs a real browser on the host)
-pip install "deepseek4free[browser] @ git+https://github.com/yourusername/deepseek4free.git"
+pip install "deepseek4free[browser] @ git+https://github.com/poovarasudev/deepseek4free.git"
 ```
 
 Pin a release for reproducibility: append `@v0.2.0` (a tag) or `@<commit-sha>`.

@@ -40,8 +40,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/deepseek4free"
-Repository = "https://github.com/yourusername/deepseek4free"
+Homepage = "https://github.com/poovarasudev/deepseek4free"
+Repository = "https://github.com/poovarasudev/deepseek4free"
 
 [project.scripts]
 # Only useful when installed with the [browser] extra.
